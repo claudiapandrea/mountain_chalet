@@ -1,0 +1,287 @@
+:root {
+  --green: #2f5d50;
+  --green-dark: #234a3f;
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --text: #25302c;
+  --muted: #6b756f;
+  --border: #ddd6ca;
+  --danger: #b42318;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 24px 0 12px;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+a {
+  color: var(--green);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--green);
+  color: #fff;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.navbar button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.navbar button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+.auth-page,
+.rooms-page,
+.room-details,
+.bookings-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.auth-page {
+  max-width: 440px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+button:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: var(--danger);
+  margin: 0;
+}
+
+
+.auth-page form,
+.room-form,
+.booking-box,
+.room-card,
+.booking-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.auth-page form {
+  margin-bottom: 14px;
+}
+
+.auth-page > button {
+  width: 100%;
+  margin-bottom: 14px;
+  background: #fff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.auth-page > button:hover:not(:disabled) {
+  background: #f0ece4;
+}
+
+.room-form,
+.booking-box {
+  margin-top: 28px;
+}
+
+.room-form h2,
+.booking-box h2 {
+  margin-top: 0;
+}
+
+.room-form button[type="button"] {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 160px;
+}
+
+.room-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.room-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card-actions button:first-child {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.card-actions button:last-child {
+  background: #fff;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.card-actions button:hover:not(:disabled) {
+  background: #f0ece4;
+}
+
+
+
+.room-details ul {
+  padding-left: 20px;
+  margin: 0 0 10px;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gallery img {
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.booking-card {
+  margin-bottom: 14px;
+}
+
+.booking-card p {
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.booking-card button {
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+}
